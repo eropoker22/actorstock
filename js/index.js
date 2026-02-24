@@ -85,6 +85,15 @@ function initLoop() {
     track.style.transform = `translateX(${-position}px)`;
 }
 
+function rebuildTrack(preservePosition = false) {
+    const progress = preservePosition && loopSize ? (position / loopSize) : 0;
+    buildTrack();
+    loopSize = track.scrollWidth / 2;
+    position = loopSize ? progress * loopSize : 0;
+    wrapPosition();
+    track.style.transform = `translateX(${-position}px)`;
+}
+
 function wrapPosition() {
     if (!loopSize) return;
     position = ((position % loopSize) + loopSize) % loopSize;
@@ -141,8 +150,7 @@ viewport.addEventListener('pointerleave', () => {
     resumeAuto();
 });
 
-buildTrack();
-initLoop();
+rebuildTrack(false);
 requestAnimationFrame(step);
 
 const arrowStep = 220;
@@ -186,6 +194,5 @@ leftBtn.addEventListener('pointercancel', stopHold);
 rightBtn.addEventListener('pointercancel', stopHold);
 
 window.addEventListener('resize', () => {
-    buildTrack();
-    initLoop();
+    rebuildTrack(true);
 });

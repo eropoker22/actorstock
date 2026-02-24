@@ -20,7 +20,7 @@
         </div>
         <nav class="nav-menu">
             <a href="demo.html">Check Demo</a>
-            <a href="#catalog">Catalog</a>
+            <a class="active" href="#catalog">Catalog</a>
             <a href="vision.html">Vision</a>
             <a href="licensing.html">Licensing</a>
         </nav>
@@ -30,6 +30,8 @@
 </header>
 
 <div class="mobile-overlay" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">←</button>
+    <a class="active" href="index.html" onclick="closeMenu()">Home</a>
     <a href="demo.html" onclick="closeMenu()">Check Demo</a>
     <a href="#catalog" onclick="closeMenu()">Catalog</a>
     <a href="vision.html" onclick="closeMenu()">Vision</a>

@@ -18,7 +18,7 @@
             <div class="logo-text">actorStock.ai</div>
         </a>
         <nav class="nav-menu">
-            <a href="demo.html">Check Demo</a>
+            <a class="active" href="demo.html">Check Demo</a>
             <a href="index.html#catalog">Catalog</a>
             <a href="vision.html">Vision</a>
             <a href="licensing.html">Licensing</a>
@@ -29,7 +29,9 @@
 </header>
 
 <div class="mobile-overlay" id="mobileMenu">
-    <a href="demo.html" onclick="closeMenu()">Check Demo</a>
+    <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">←</button>
+    <a href="index.html" onclick="closeMenu()">Home</a>
+    <a class="active" href="demo.html" onclick="closeMenu()">Check Demo</a>
     <a href="index.html#catalog" onclick="closeMenu()">Catalog</a>
     <a href="vision.html" onclick="closeMenu()">Vision</a>
     <a href="licensing.html" onclick="closeMenu()">Licensing</a>

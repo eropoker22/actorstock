@@ -23,15 +23,25 @@
             <a href="vision.html">Vision</a>
             <a href="licensing.html">Licensing</a>
         </nav>
-        <a class="btn-solid" href="creators.html">For creators</a>
+        <a class="btn-solid nav-cta active" href="creators.html">For creators</a>
+        <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
     </div>
 </header>
+
+<div class="mobile-overlay" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">←</button>
+    <a href="index.html" onclick="closeMenu()">Home</a>
+    <a href="demo.html" onclick="closeMenu()">Check Demo</a>
+    <a href="index.html#catalog" onclick="closeMenu()">Catalog</a>
+    <a href="vision.html" onclick="closeMenu()">Vision</a>
+    <a href="licensing.html" onclick="closeMenu()">Licensing</a>
+    <a class="btn-solid mobile-overlay-cta active" href="creators.html">For Creators</a>
+</div>
 
 <main>
     <div class="container">
         <section class="page-hero creators-hero">
             <h1>For Creators</h1>
-            <p class="hero-eyebrow">CREATORS / MARKETPLACE</p>
             <p class="hero-lede">A digital persona is not a demo. It is a product — built for global licensing.</p>
         </section>
 
@@ -241,6 +251,11 @@
 </footer>
 
 <script>
+    const hBtn = document.getElementById('hamburgerBtn');
+    const mMenu = document.getElementById('mobileMenu');
+    hBtn.onclick = () => { hBtn.classList.toggle('active'); mMenu.classList.toggle('active'); };
+    function closeMenu() { hBtn.classList.remove('active'); mMenu.classList.remove('active'); }
+
     const openBtn = document.getElementById('open-application');
     const modal = document.getElementById('application-modal');
     const closeTargets = modal.querySelectorAll('[data-close]');
