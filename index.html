@@ -48,7 +48,11 @@
         </section>
 
         <section id="catalog" class="slider-section anchor-section">
-            <div class="slider-track" id="slider-track"></div>
+            <button class="slider-arrow left" id="slider-left" aria-label="Scroll left"></button>
+            <div class="slider-viewport" id="slider-viewport">
+                <div class="slider-track" id="slider-track"></div>
+            </div>
+            <button class="slider-arrow right" id="slider-right" aria-label="Scroll right"></button>
         </section>
 
         <section class="detail-box" id="detail-view">
@@ -198,7 +202,11 @@
     ];
     
     const track = document.getElementById('slider-track');
-    personas.concat(personas).forEach(p => {
+    const viewport = document.getElementById('slider-viewport');
+    const leftBtn = document.getElementById('slider-left');
+    const rightBtn = document.getElementById('slider-right');
+    const looped = personas.concat(personas);
+    looped.forEach(p => {
         const card = document.createElement('div');
         card.className = 'actor-card';
         card.onclick = () => {
@@ -211,6 +219,119 @@
         card.innerHTML = `<img src="${p.img}"><div class="card-overlay"><h4>${p.name}</h4><small class="actor-ethnicity">${p.eth}</small></div>`;
         track.appendChild(card);
     });
+
+    let autoScroll = true;
+    let resumeTimer = null;
+    const scrollSpeed = 0.6;
+    let loopSize = 0;
+    let position = 0;
+    let dragging = false;
+    let lastX = 0;
+
+    function initLoop() {
+        loopSize = track.scrollWidth / 2;
+        position = 0;
+        track.style.transform = `translateX(${-position}px)`;
+    }
+
+    function wrapPosition() {
+        if (!loopSize) return;
+        position = ((position % loopSize) + loopSize) % loopSize;
+    }
+
+    function step() {
+        if (autoScroll) {
+            position += scrollSpeed;
+            wrapPosition();
+            track.style.transform = `translateX(${-position}px)`;
+        }
+        requestAnimationFrame(step);
+    }
+
+    function pauseAuto() {
+        autoScroll = false;
+        if (resumeTimer) clearTimeout(resumeTimer);
+    }
+
+    function resumeAuto() {
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(() => { autoScroll = true; }, 1200);
+    }
+
+    viewport.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        viewport.classList.add('is-dragging');
+        pauseAuto();
+    });
+    viewport.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        lastX = e.clientX;
+        position -= dx;
+        wrapPosition();
+        track.style.transform = `translateX(${-position}px)`;
+        e.preventDefault();
+    });
+    viewport.addEventListener('pointerup', () => {
+        dragging = false;
+        viewport.classList.remove('is-dragging');
+        resumeAuto();
+    });
+    viewport.addEventListener('pointercancel', () => {
+        dragging = false;
+        viewport.classList.remove('is-dragging');
+        resumeAuto();
+    });
+    viewport.addEventListener('pointerleave', () => {
+        if (!dragging) return;
+        dragging = false;
+        viewport.classList.remove('is-dragging');
+        resumeAuto();
+    });
+
+    initLoop();
+    requestAnimationFrame(step);
+
+    const arrowStep = 220;
+    function nudge(dir) {
+        pauseAuto();
+        position += dir * arrowStep;
+        wrapPosition();
+        track.style.transform = `translateX(${-position}px)`;
+        resumeAuto();
+    }
+
+    let holdTimer = null;
+    let holdActive = false;
+    let suppressClick = false;
+    function startHold(dir) {
+        pauseAuto();
+        holdActive = true;
+        holdTimer = setInterval(() => {
+            position += dir * 10;
+            wrapPosition();
+            track.style.transform = `translateX(${-position}px)`;
+        }, 16);
+    }
+    function stopHold() {
+        if (holdTimer) clearInterval(holdTimer);
+        holdTimer = null;
+        if (holdActive) suppressClick = true;
+        holdActive = false;
+        resumeAuto();
+    }
+
+    leftBtn.addEventListener('click', () => { if (suppressClick) { suppressClick = false; return; } nudge(-1); });
+    rightBtn.addEventListener('click', () => { if (suppressClick) { suppressClick = false; return; } nudge(1); });
+    leftBtn.addEventListener('pointerdown', () => startHold(-1));
+    rightBtn.addEventListener('pointerdown', () => startHold(1));
+    leftBtn.addEventListener('pointerup', stopHold);
+    rightBtn.addEventListener('pointerup', stopHold);
+    leftBtn.addEventListener('pointerleave', stopHold);
+    rightBtn.addEventListener('pointerleave', stopHold);
+    leftBtn.addEventListener('pointercancel', stopHold);
+    rightBtn.addEventListener('pointercancel', stopHold);
 </script>
 </body>
 </html>
