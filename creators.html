@@ -29,12 +29,165 @@
 
 <main>
     <div class="container">
-        <section class="page-hero">
+        <section class="page-hero creators-hero">
             <h1>For Creators</h1>
-            <p>This page is intentionally empty for now.</p>
+            <p class="hero-eyebrow">CREATORS / MARKETPLACE</p>
+            <p class="hero-lede">A digital persona is not a demo. It is a product — built for global licensing.</p>
+        </section>
+
+        <section class="section-licensing creators-page">
+            <div class="creators-intro">
+                <p>Do you build realistic digital characters, AI influencers, game personas, or virtual brand ambassadors? Move your work into a premium catalog where aesthetics become a licensable identity.</p>
+                <p>No production barriers. Clear licensing. Long-term monetization.</p>
+            </div>
+
+            <div class="creators-highlights">
+                <div class="highlight-card">
+                    <span class="highlight-label">Marketplace</span>
+                    <h3>Premium exposure</h3>
+                    <p>Your persona is visible to agencies and brands actively sourcing digital identities.</p>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-label">Revenue</span>
+                    <h3>Recurring licenses</h3>
+                    <p>Stable income from multiple campaigns, markets, and formats without additional production.</p>
+                </div>
+                <div class="highlight-card">
+                    <span class="highlight-label">Trust</span>
+                    <h3>Legal safety</h3>
+                    <p>Clearly defined licenses, identity protection, and usage control.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Why list your persona with us</h2>
+            <div class="lic-grid creators-grid">
+                <article class="lic-card">
+                    <h3>1) Monetization without production overhead</h3>
+                    <p>Companies license your digital persona. You earn a share from every license without handling client communication, legal terms, or negotiations. A stable revenue share that grows with usage.</p>
+                </article>
+                <article class="lic-card">
+                    <h3>2) Access to global brands</h3>
+                    <p>Your project reaches agencies, game studios, e-commerce companies, and tech startups actively searching for digital talent. No cold outreach. No sales team. A premium marketplace with real demand.</p>
+                </article>
+                <article class="lic-card">
+                    <h3>3) Legal protection</h3>
+                    <p>We help set a licensing framework that protects your rights, usage scope, reputation, and positioning. Every use runs on a clearly defined license.</p>
+                </article>
+                <article class="lic-card">
+                    <h3>4) Long-term passive income</h3>
+                    <p>One persona can be used across campaigns, markets, and formats. Ads. Games. Product videos. Digital ambassador. Your work can generate recurring income.</p>
+                </article>
+                <article class="lic-card">
+                    <h3>5) Building a digital brand</h3>
+                    <p>Your persona can become a brand face, a game character, an AI influencer, or a product ambassador. We build its long-term value, not just a one-off. Curated. Prestige-driven.</p>
+                </article>
+            </div>
+
+            <h2 class="section-title">What we are looking for</h2>
+            <div class="creators-split">
+                <ul class="lic-bullets">
+                    <li>realistic digital actors</li>
+                    <li>stylized 3D characters</li>
+                    <li>AI influencers</li>
+                    <li>virtual presenters</li>
+                    <li>unique digital identities with a clear style</li>
+                </ul>
+                <p>Quality, consistency, and licensability matter. If a project has a distinctive visual language and commercial usability, it belongs here.</p>
+            </div>
+
+            <h2 class="section-title">How it works</h2>
+            <div class="creators-split">
+                <ol class="lic-steps">
+                    <li>Submit your persona</li>
+                    <li>We verify technical and legal readiness</li>
+                    <li>We set licensing terms</li>
+                    <li>We add you to the catalog</li>
+                    <li>You earn revenue from licensed use</li>
+                </ol>
+                <p>Transparent. Fair. Long-term.</p>
+            </div>
+
+            <h2 class="section-title">Who the platform is for</h2>
+            <div class="creators-split">
+                <ul class="lic-bullets">
+                    <li>3D artists</li>
+                    <li>AI creators</li>
+                    <li>digital studios</li>
+                    <li>motion designers</li>
+                    <li>creative tech projects</li>
+                </ul>
+                <p>If you believe your digital character has commercial potential, we want to see it.</p>
+            </div>
+
+            <h2 class="section-title">FAQ</h2>
+            <div class="creators-faq">
+                <details>
+                    <summary>How quickly can I start earning?</summary>
+                    <p>It depends on demand and persona readiness, typically within weeks after approval.</p>
+                </details>
+                <details>
+                    <summary>Do I control how my persona is used?</summary>
+                    <p>Yes, usage always stays within the licenses you approve before listing.</p>
+                </details>
+                <details>
+                    <summary>Can I set exclusivity?</summary>
+                    <p>Yes, exclusivity is optional and reflected in the license terms.</p>
+                </details>
+            </div>
+
+            <h2 class="section-title">You are shaping the future of identity</h2>
+            <div class="creators-cta">
+                <p>We will help you monetize, protect, and scale it.</p>
+                <button class="btn-solid" id="open-application">Add your persona</button>
+            </div>
         </section>
     </div>
 </main>
+
+<div class="glass-modal" id="application-modal" aria-hidden="true">
+    <div class="glass-modal__backdrop" data-close></div>
+    <div class="glass-modal__panel" role="dialog" aria-modal="true" aria-labelledby="application-title">
+        <button class="glass-modal__close" data-close aria-label="Close">✕</button>
+        <div class="glass-modal__header">
+            <p class="glass-modal__tag">APPLICATION / 2026</p>
+            <h2 id="application-title">Catalog application</h2>
+            <p>A short brief for fast review. We will reach out with next steps.</p>
+        </div>
+        <form class="glass-form">
+            <label>
+                <span>Name / studio</span>
+                <input type="text" placeholder="Studio / creator name" required>
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" placeholder="name@studio.ai" required>
+            </label>
+            <label>
+                <span>Persona type</span>
+                <select required>
+                    <option value="">Select</option>
+                    <option>Realistic digital character</option>
+                    <option>Stylized 3D character</option>
+                    <option>AI influencer</option>
+                    <option>Virtual presenter</option>
+                    <option>Other</option>
+                </select>
+            </label>
+            <label class="full">
+                <span>Portfolio / sample link</span>
+                <input type="url" placeholder="https://">
+            </label>
+            <label class="full">
+                <span>Short description</span>
+                <textarea rows="4" placeholder="What the persona can do, where it fits, and the current quality level."></textarea>
+            </label>
+            <div class="form-actions">
+                <button type="button" class="btn-ghost" data-close>Close</button>
+                <button type="submit" class="btn-solid">Submit application</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <footer>
     <div class="container">
@@ -87,7 +240,24 @@
     </div>
 </footer>
 
+<script>
+    const openBtn = document.getElementById('open-application');
+    const modal = document.getElementById('application-modal');
+    const closeTargets = modal.querySelectorAll('[data-close]');
+
+    function openModal() {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeTargets.forEach(el => el.addEventListener('click', closeModal));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+</script>
+
 </body>
 </html>
-
-
