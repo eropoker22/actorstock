@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Check Demo | actorStock.ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="city-bg"></div>
+
+<header>
+    <div class="container nav-bar">
+        <a class="logo-wrap" href="index.html">
+            <div class="logo-icon"></div>
+            <div class="logo-text">actorStock.ai</div>
+        </a>
+        <nav class="nav-menu">
+            <a href="demo.html">Check Demo</a>
+            <a href="index.html#catalog">Catalog</a>
+            <a href="vision.html">Vision</a>
+            <a href="licensing.html">Licensing</a>
+        </nav>
+        <a class="btn-solid" href="creators.html">For creators</a>
+        <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<div class="mobile-overlay" id="mobileMenu">
+    <a href="demo.html" onclick="closeMenu()">Check Demo</a>
+    <a href="index.html#catalog" onclick="closeMenu()">Catalog</a>
+    <a href="vision.html" onclick="closeMenu()">Vision</a>
+    <a href="licensing.html" onclick="closeMenu()">Licensing</a>
+    <a class="btn-solid mobile-overlay-cta" href="creators.html">For Creators</a>
+</div>
+
+<main>
+    <div class="container demo-content">
+        <section class="page-hero">
+            <h1>Check Demo</h1>
+            <p>Ukázka syntetického herce v praxi: foto, hlas, scénář využití a typy projektů, kde může okamžitě fungovat.</p>
+        </section>
+
+        <section class="demo-actor">
+            <div class="demo-photo-wrap">
+                <img class="demo-photo" src="https://cdn.midjourney.com/e313108a-0498-45c0-9c7c-497c11e39af1/0_0.png" alt="Demo actor portrait">
+            </div>
+            <div class="demo-info-card">
+                <h2>KAI-88</h2>
+                <p class="demo-tag">SYNTHETIC TALENT / COMMERCIAL READY</p>
+                <p class="demo-description">
+                    KAI-88 je připravený pro reklamní spoty, brand videa a produktové kampaně. Drží konzistentní vizuál,
+                    umí různý tón projevu a je použitelný napříč formáty od social shortů po TV cuty.
+                </p>
+                <ul class="demo-meta">
+                    <li><span>Věk:</span> 28–34</li>
+                    <li><span>Typ použití:</span> komerční, brand, produktové video</li>
+                    <li><span>Vhodné na:</span> tech, retail, finance, lifestyle</li>
+                    <li><span>Dostupné formáty:</span> foto, video, voice-over</li>
+                    <li><span>Jazyk/hlas:</span> CZ/EN, neutrální barva hlasu</li>
+                    <li><span>Exkluzivita:</span> volitelná (dle licence)</li>
+                </ul>
+
+                <div class="voice-box">
+                    <h3>Hlasová ukázka</h3>
+                    <p>Krátký voice-over preview (CZ/EN styl komerčního čtení):</p>
+                    <audio controls preload="none">
+                        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                        Váš prohlížeč nepodporuje audio přehrávač.
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <section class="usage-grid">
+            <article class="usage-card">
+                <h3>Reklamní spoty</h3>
+                <p>Rychlé varianty stejného konceptu pro různé trhy, délky i platformy bez nutnosti nového natáčení.</p>
+            </article>
+            <article class="usage-card">
+                <h3>E-commerce video</h3>
+                <p>Produktové vysvětlovačky, launch videa a retargeting kreativy s jednotným „face of brand“ vzhledem.</p>
+            </article>
+            <article class="usage-card">
+                <h3>Firemní komunikace</h3>
+                <p>Interní onboarding, školení nebo HR videa s jasným tone-of-voice a konzistentní prezentací.</p>
+            </article>
+        </section>
+
+        <section>
+            <h3 class="projects-title">Demo projekty, kde to funguje</h3>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <h4>Tech produkt launch</h4>
+                    <p>1 hlavní hero video + 6 krátkých social variant + lokalizace voice-overu do 5 jazyků.</p>
+                </article>
+                <article class="project-card">
+                    <h4>Fashion performance ads</h4>
+                    <p>Stejný herec, různé emoce a prostředí pro A/B test kreativ na Meta, TikTok a YouTube.</p>
+                </article>
+                <article class="project-card">
+                    <h4>SaaS onboarding série</h4>
+                    <p>Modulární série videí (intro, setup, tips), kde se mění jen skript a vizuální layout.</p>
+                </article>
+                <article class="project-card">
+                    <h4>TV + digital cutdown</h4>
+                    <p>Jedna produkční větev pro 30s TV master a navazující 6s/10s/15s digitální cuty.</p>
+                </article>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-main">
+            <div class="footer-logo-side">
+                <div class="logo-wrap">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">actorStock.ai</div>
+                </div>
+                <p>The world's first decentralized agency for synthetic human assets. Powered by neural networks, delivered for the 2026 production era.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ecosystem</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html#catalog">Persona Catalog</a></li>
+                    <li><a href="licensing.html">Licensing Tiers</a></li>
+                    <li><a href="#">Custom Training</a></li>
+                    <li><a href="#">API Integration</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Ethics Charter</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                    <li><a href="#">Copyright AI</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col newsletter-box">
+                <h4>Intelligence</h4>
+                <p class="footer-note">Subscribe to receive neural engine updates.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="node@network.ai">
+                    <button>Join</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 actorStock.ai. All synthetic rights reserved.</p>
+            <div class="footer-stats">
+                <span>SYSTEM STATUS: STABLE</span>
+                <span>LATENCY: 14MS</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const hBtn = document.getElementById('hamburgerBtn');
+    const mMenu = document.getElementById('mobileMenu');
+    hBtn.onclick = () => { hBtn.classList.toggle('active'); mMenu.classList.toggle('active'); };
+    function closeMenu() { hBtn.classList.remove('active'); mMenu.classList.remove('active'); }
+</script>
+
+</body>
+</html>
+
+

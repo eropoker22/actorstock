@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>actorStock.ai | Synthetic Human Agency 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+<div class="city-bg"></div>
+
+<header>
+    <div class="container nav-bar">
+        <div class="logo-wrap" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <div class="logo-icon"></div>
+            <div class="logo-text">actorStock.ai</div>
+        </div>
+        <nav class="nav-menu">
+            <a href="demo.html">Check Demo</a>
+            <a href="#catalog">Catalog</a>
+            <a href="vision.html">Vision</a>
+            <a href="licensing.html">Licensing</a>
+        </nav>
+        <a class="btn-solid" href="creators.html">For creators</a>
+        <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<div class="mobile-overlay" id="mobileMenu">
+    <a href="demo.html" onclick="closeMenu()">Check Demo</a>
+    <a href="#catalog" onclick="closeMenu()">Catalog</a>
+    <a href="vision.html" onclick="closeMenu()">Vision</a>
+    <a href="licensing.html" onclick="closeMenu()">Licensing</a>
+    <a class="btn-solid mobile-overlay-cta" href="creators.html">For Creators</a>
+</div>
+
+<main>
+    <div class="container">
+        <section class="hero">
+            <h1>
+                <span class="static-text">Future is</span>
+                <span class="type-target" id="typewriter"></span>
+            </h1>
+            <p class="hero-subtext">AI-engineered personas for next-gen digital cinema. Zero human restrictions, 100% legal safety. Website is still in progress, Regards Erik H.</p>
+        </section>
+
+        <section id="catalog" class="slider-section anchor-section">
+            <div class="slider-track" id="slider-track"></div>
+        </section>
+
+        <section class="detail-box" id="detail-view">
+            <div class="detail-img-box"><img src="https://cdn.midjourney.com/e313108a-0498-45c0-9c7c-497c11e39af1/0_0.png" id="det-img"></div>
+            <div class="detail-content">
+                <h2 id="det-name" class="detail-name">AURA-01</h2>
+                <p class="detail-status">NEURAL MODEL GEN-4 / ACTIVE</p>
+                
+                <div class="stat-grid">
+                    <div class="stat-card"><label>Age</label><span id="det-age">24 Years</span></div>
+                    <div class="stat-card"><label>Ethnicity</label><span id="det-eth">Nordic</span></div>
+                    <div class="stat-card"><label>Archetype</label><span>Professional</span></div>
+                    <div class="stat-card"><label>Engine</label><span>Neural Seed XL</span></div>
+                </div>
+
+                <div class="detail-brief">
+                    <p class="detail-brief-text">
+                        <strong>Character Brief:</strong> <span id="det-brief">Optimized for high-end cinematic consistency. Features advanced micro-expression mapping and photorealistic skin subsurface scattering.</span>
+                    </p>
+                </div>
+
+                <p class="detail-note">
+                    This persona is a 100% synthetic asset. No real-world identity was used in the creation process, ensuring complete legal indemnity for global commercial distribution.
+                </p>
+
+                <button class="btn-solid btn-deploy">Initialize Deployment</button>
+            </div>
+        </section>
+
+        <section class="features-grid anchor-section" id="vision">
+            <div class="feature-card">
+                <div class="accent-line"></div>
+                <h3>Hire a digital actor.</h3>
+                <p>No filming, no crew, no delays. Hyper-realistic AI talent ready for ads, video, and global campaigns — with commercial licensing fully covered.</p>
+            </div>
+            <div class="feature-card">
+                <div class="accent-line"></div>
+                <h3>Next-gen production.</h3>
+                <p>No casting, no locations. One actor, endless versions, multiple languages and emotions. Speed, control, and brand consistency.</p>
+            </div>
+            <div class="feature-card">
+                <div class="accent-line"></div>
+                <h3>Built for business.</h3>
+                <p>Clear licensing, optional exclusivity, and usage for social, web, and TV. No gray areas — just a clean commercial product.</p>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-main">
+            <div class="footer-logo-side">
+                <div class="logo-wrap">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">actorStock.ai</div>
+                </div>
+                <p>The world's first decentralized agency for synthetic human assets. Powered by neural networks, delivered for the 2026 production era.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ecosystem</h4>
+                <ul class="footer-links">
+                    <li><a href="#catalog">Persona Catalog</a></li>
+                    <li><a href="#licensing">Licensing Tiers</a></li>
+                    <li><a href="#">Custom Training</a></li>
+                    <li><a href="#">API Integration</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Ethics Charter</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                    <li><a href="#">Copyright AI</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col newsletter-box">
+                <h4>Intelligence</h4>
+                <p class="footer-note">Subscribe to receive neural engine updates.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="node@network.ai">
+                    <button>Join</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 actorStock.ai. All synthetic rights reserved.</p>
+            <div class="footer-stats">
+                <span>SYSTEM STATUS: STABLE</span>
+                <span>LATENCY: 14MS</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Matrix Background
+    const canvas = document.getElementById('matrix-canvas');
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+    const alphabet = "01010101ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const drops = Array.from({ length: Math.floor(window.innerWidth / 16) }, () => 1);
+    function draw() {
+        ctx.fillStyle = "rgba(2, 2, 5, 0.1)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#ffd640"; ctx.font = "16px monospace";
+        drops.forEach((y, i) => {
+            ctx.fillText(alphabet[Math.floor(Math.random()*alphabet.length)], i*16, y*16);
+            if(y*16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        });
+    }
+    setInterval(draw, 40);
+
+    // Hamburger Menu
+    const hBtn = document.getElementById('hamburgerBtn');
+    const mMenu = document.getElementById('mobileMenu');
+    hBtn.onclick = () => { hBtn.classList.toggle('active'); mMenu.classList.toggle('active'); };
+    function closeMenu() { hBtn.classList.remove('active'); mMenu.classList.remove('active'); }
+
+    // Typewriter
+    const words = ["synthetic.", "limitless.", "instant.", "neural.", "stable."];
+    let wIdx = 0, cIdx = 0, isDel = false;
+    function type() {
+        const cur = words[wIdx];
+        const target = document.getElementById('typewriter');
+        target.textContent = isDel ? cur.substring(0, cIdx--) : cur.substring(0, cIdx++);
+        if(!isDel && cIdx > cur.length) { isDel = true; setTimeout(type, 2000); }
+        else if(isDel && cIdx === 0) { isDel = false; wIdx = (wIdx + 1) % words.length; setTimeout(type, 500); }
+        else setTimeout(type, isDel ? 60 : 120);
+    }
+    type();
+
+    // Slider & Detail Logic
+    const personas = [
+        { name: 'AURA-01', eth: 'Nordic', img: 'https://cdn.midjourney.com/5a29b67b-d7f1-4cd9-b451-7d8dbfe6f7c0/0_2.png', brief: 'Optimized for high-end cinematic consistency. Features advanced micro-expression mapping and photorealistic skin subsurface scattering.' },
+        { name: 'KAI-88', eth: 'Europe', img: 'https://cdn.midjourney.com/e313108a-0498-45c0-9c7c-497c11e39af1/0_0.png', brief: 'Designed for high-action performance. Neural weights balanced for intense emotional range and dynamic physical movement.' },
+        { name: 'NOVA-X', eth: 'Mixed', img: 'https://cdn.midjourney.com/71fd83e7-18a5-4505-8afc-1a7ffd519a2d/0_1.png', brief: 'Versatile archetype for global fashion campaigns. High-fashion structural symmetry with 8K texture fidelity.' },
+        { name: 'Karin', eth: 'Middle East', img: 'https://cdn.midjourney.com/4d8f53d7-8581-4298-8a27-6441dc51b84e/0_2.png', brief: 'Corporate and lifestyle specialist. Optimized for natural speech synthesis and soft, approachable facial geometry.' },
+        { name: 'Adela', eth: 'Latino', img: 'https://cdn.midjourney.com/bfc273bd-484a-4489-92d0-b87935c7326b/0_3.png', brief: 'Warm, authentic persona for mass-market appeal. Features high-diversity seed parameters for multi-context commercial use.' }
+    ];
+    
+    const track = document.getElementById('slider-track');
+    personas.concat(personas).forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'actor-card';
+        card.onclick = () => {
+            document.getElementById('det-name').innerText = p.name;
+            document.getElementById('det-eth').innerText = p.eth;
+            document.getElementById('det-img').src = p.img;
+            document.getElementById('det-brief').innerText = p.brief;
+            document.getElementById('detail-view').scrollIntoView({behavior:'smooth'});
+        };
+        card.innerHTML = `<img src="${p.img}"><div class="card-overlay"><h4>${p.name}</h4><small class="actor-ethnicity">${p.eth}</small></div>`;
+        track.appendChild(card);
+    });
+</script>
+</body>
+</html>
+
+
