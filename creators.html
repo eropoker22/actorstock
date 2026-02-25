@@ -9,6 +9,7 @@
 </head>
 <body>
 
+<canvas id="matrix-canvas"></canvas>
 <div class="city-bg"></div>
 
 <header>
@@ -19,7 +20,7 @@
         </a>
         <nav class="nav-menu">
             <a href="demo.html">Check Demo</a>
-            <a href="index.html#catalog">Catalog</a>
+            <a href="catalog.html">Catalog</a>
             <a href="vision.html">Vision</a>
             <a href="licensing.html">Licensing</a>
         </nav>
@@ -32,7 +33,7 @@
     <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">←</button>
     <a href="index.html" onclick="closeMenu()">Home</a>
     <a href="demo.html" onclick="closeMenu()">Check Demo</a>
-    <a href="index.html#catalog" onclick="closeMenu()">Catalog</a>
+    <a href="catalog.html" onclick="closeMenu()">Catalog</a>
     <a href="vision.html" onclick="closeMenu()">Vision</a>
     <a href="licensing.html" onclick="closeMenu()">Licensing</a>
     <a class="btn-solid mobile-overlay-cta active" href="creators.html">For Creators</a>
@@ -159,7 +160,10 @@
     <div class="glass-modal__panel" role="dialog" aria-modal="true" aria-labelledby="application-title">
         <button class="glass-modal__close" data-close aria-label="Close">✕</button>
         <div class="glass-modal__header">
-            <p class="glass-modal__tag">APPLICATION / 2026</p>
+            <div class="glass-modal__headline">
+                <p class="glass-modal__tag">APPLICATION / 2026</p>
+                <button class="glass-modal__close-inline" data-close aria-label="Close">✕</button>
+            </div>
             <h2 id="application-title">Catalog application</h2>
             <p>A short brief for fast review. We will reach out with next steps.</p>
         </div>
@@ -213,7 +217,7 @@
             <div class="footer-col">
                 <h4>Ecosystem</h4>
                 <ul class="footer-links">
-                    <li><a href="index.html#catalog">Persona Catalog</a></li>
+                    <li><a href="catalog.html">Persona Catalog</a></li>
                     <li><a href="licensing.html">Licensing Tiers</a></li>
                     <li><a href="#">Custom Training</a></li>
                     <li><a href="#">API Integration</a></li>
@@ -250,6 +254,7 @@
     </div>
 </footer>
 
+<script src="js/matrix.js"></script>
 <script>
     const hBtn = document.getElementById('hamburgerBtn');
     const mMenu = document.getElementById('mobileMenu');
@@ -261,10 +266,12 @@
     const closeTargets = modal.querySelectorAll('[data-close]');
 
     function openModal() {
+        document.body.classList.add('modal-open');
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
     }
     function closeModal() {
+        document.body.classList.remove('modal-open');
         modal.classList.remove('is-open');
         modal.setAttribute('aria-hidden', 'true');
     }

@@ -9,6 +9,7 @@
 </head>
 <body>
 
+<canvas id="matrix-canvas"></canvas>
 <div class="city-bg"></div>
 
 <header>
@@ -19,7 +20,7 @@
         </a>
         <nav class="nav-menu">
             <a class="active" href="demo.html">Check Demo</a>
-            <a href="index.html#catalog">Catalog</a>
+            <a href="catalog.html">Catalog</a>
             <a href="vision.html">Vision</a>
             <a href="licensing.html">Licensing</a>
         </nav>
@@ -32,7 +33,7 @@
     <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">←</button>
     <a href="index.html" onclick="closeMenu()">Home</a>
     <a class="active" href="demo.html" onclick="closeMenu()">Check Demo</a>
-    <a href="index.html#catalog" onclick="closeMenu()">Catalog</a>
+    <a href="catalog.html" onclick="closeMenu()">Catalog</a>
     <a href="vision.html" onclick="closeMenu()">Vision</a>
     <a href="licensing.html" onclick="closeMenu()">Licensing</a>
     <a class="btn-solid mobile-overlay-cta" href="creators.html">For Creators</a>
@@ -68,11 +69,34 @@
                 <div class="voice-box">
                     <h3>Voice sample</h3>
                     <p>Short voice-over preview (CZ/EN commercial read):</p>
-                    <audio controls preload="none">
+                    <audio id="demo-audio" preload="none">
                         <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
                         Your browser does not support the audio player.
                     </audio>
+                    <div class="audio-controls" id="demo-audio-controls">
+                        <button class="audio-btn" id="audio-toggle" type="button" aria-label="Play voice sample">Play</button>
+                        <input class="audio-range" id="audio-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress">
+                        <span class="audio-time" id="audio-time">0:00 / 0:00</span>
+                        <button class="audio-btn is-alt" id="audio-mute" type="button" aria-label="Mute voice sample">Mute</button>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="demo-media">
+            <div class="demo-media__intro">
+                <p class="demo-media__eyebrow">SHOWCASE</p>
+                <h3>Motion + Still Preview</h3>
+                <p class="demo-media__lead">A short motion clip and a still frame to validate realism, lighting response, and expression fidelity.</p>
+            </div>
+            <div class="demo-media__video">
+                <video id="demo-video" autoplay muted loop playsinline preload="metadata">
+                    <source src="https://cdn.midjourney.com/video/cd156513-b3cc-4562-ba06-4091c46f3ecf/2.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="demo-media__image">
+                <img src="https://cdn.midjourney.com/e770e13f-83ad-4dfa-b0fc-4015fd896609/0_0.png" alt="Demo still frame">
             </div>
         </section>
 
@@ -129,7 +153,7 @@
             <div class="footer-col">
                 <h4>Ecosystem</h4>
                 <ul class="footer-links">
-                    <li><a href="index.html#catalog">Persona Catalog</a></li>
+                    <li><a href="catalog.html">Persona Catalog</a></li>
                     <li><a href="licensing.html">Licensing Tiers</a></li>
                     <li><a href="#">Custom Training</a></li>
                     <li><a href="#">API Integration</a></li>
@@ -166,11 +190,59 @@
     </div>
 </footer>
 
+<script src="js/matrix.js"></script>
 <script>
     const hBtn = document.getElementById('hamburgerBtn');
     const mMenu = document.getElementById('mobileMenu');
     hBtn.onclick = () => { hBtn.classList.toggle('active'); mMenu.classList.toggle('active'); };
     function closeMenu() { hBtn.classList.remove('active'); mMenu.classList.remove('active'); }
+
+    function formatTime(value) {
+        if (!isFinite(value)) return '0:00';
+        const minutes = Math.floor(value / 60);
+        const seconds = Math.floor(value % 60).toString().padStart(2, '0');
+        return `${minutes}:${seconds}`;
+    }
+
+    const demoAudio = document.getElementById('demo-audio');
+    const audioToggle = document.getElementById('audio-toggle');
+    const audioMute = document.getElementById('audio-mute');
+    const audioProgress = document.getElementById('audio-progress');
+    const audioTime = document.getElementById('audio-time');
+
+    function syncAudioControls() {
+        const duration = demoAudio.duration || 0;
+        const current = demoAudio.currentTime || 0;
+        const percent = duration ? (current / duration) * 100 : 0;
+        audioProgress.value = percent;
+        audioTime.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+        audioToggle.textContent = demoAudio.paused ? 'Play' : 'Pause';
+        audioToggle.setAttribute('aria-label', demoAudio.paused ? 'Play voice sample' : 'Pause voice sample');
+        audioMute.textContent = demoAudio.muted ? 'Muted' : 'Sound';
+        audioMute.setAttribute('aria-label', demoAudio.muted ? 'Unmute voice sample' : 'Mute voice sample');
+    }
+
+    demoAudio.addEventListener('timeupdate', syncAudioControls);
+    demoAudio.addEventListener('loadedmetadata', syncAudioControls);
+    demoAudio.addEventListener('play', syncAudioControls);
+    demoAudio.addEventListener('pause', syncAudioControls);
+
+    audioToggle.addEventListener('click', () => {
+        if (demoAudio.paused) demoAudio.play();
+        else demoAudio.pause();
+    });
+
+    audioMute.addEventListener('click', () => {
+        demoAudio.muted = !demoAudio.muted;
+        if (!demoAudio.muted && demoAudio.volume === 0) demoAudio.volume = 0.7;
+        syncAudioControls();
+    });
+
+    audioProgress.addEventListener('input', () => {
+        const duration = demoAudio.duration || 0;
+        if (!duration) return;
+        demoAudio.currentTime = (audioProgress.value / 100) * duration;
+    });
 </script>
 
 </body>

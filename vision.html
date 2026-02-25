@@ -9,6 +9,8 @@
 </head>
 <body>
 
+<canvas id="matrix-canvas"></canvas>
+<div class="vision-spotlight" aria-hidden="true"></div>
 <div class="city-bg"></div>
 
 <header>
@@ -19,7 +21,7 @@
         </a>
         <nav class="nav-menu">
             <a href="demo.html">Check Demo</a>
-            <a href="index.html#catalog">Catalog</a>
+            <a href="catalog.html">Catalog</a>
             <a class="active" href="vision.html">Vision</a>
             <a href="licensing.html">Licensing</a>
         </nav>
@@ -32,7 +34,7 @@
     <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">←</button>
     <a href="index.html" onclick="closeMenu()">Home</a>
     <a href="demo.html" onclick="closeMenu()">Check Demo</a>
-    <a href="index.html#catalog" onclick="closeMenu()">Catalog</a>
+    <a href="catalog.html" onclick="closeMenu()">Catalog</a>
     <a class="active" href="vision.html" onclick="closeMenu()">Vision</a>
     <a href="licensing.html" onclick="closeMenu()">Licensing</a>
     <a class="btn-solid mobile-overlay-cta" href="creators.html">For Creators</a>
@@ -40,9 +42,61 @@
 
 <main>
     <div class="container">
-        <section class="page-hero">
-            <h1>Vision</h1>
-            <p>This page is intentionally empty for now.</p>
+        <section class="page-hero vision-hero">
+            <h1>VISION</h1>
+            <p>The Future of Identity Is Digital</p>
+        </section>
+
+        <section class="section-licensing vision-page">
+            <p>The world of content is evolving faster than ever. Brands need speed. Consistency. Global reach.</p>
+            <p>The traditional production model is no longer enough.</p>
+            <p>Our vision is to build the infrastructure for a new generation of digital actors — licensable, scalable, and fully controllable identities that enable companies to create without limits.</p>
+
+            <h2 class="section-title">Identity as a Service</h2>
+            <p>We believe a digital actor is not just a visual asset.</p>
+            <p>It is:</p>
+            <ul class="lic-bullets">
+                <li>a brand</li>
+                <li>a communication tool</li>
+                <li>a business asset</li>
+                <li>a long-term ambassador</li>
+            </ul>
+            <p>We are building an ecosystem where identity can be managed as efficiently as software.</p>
+            <p>Select. License. Deploy. Scale.</p>
+
+            <h2 class="section-title">A New Production Standard</h2>
+            <p>Shooting days, logistics, talent availability, geographic limitations — these belong to the past.</p>
+            <p>Digital actors enable:</p>
+            <ul class="lic-bullets">
+                <li>instant production</li>
+                <li>multilingual communication</li>
+                <li>personalized content</li>
+                <li>unlimited creative environments</li>
+            </ul>
+            <p>Without compromise.</p>
+
+            <h2 class="section-title">Ethics and Responsibility</h2>
+            <p>The future of digital identity must be transparent.</p>
+            <p>Thats why we operate on three pillars:</p>
+            <ul class="lic-bullets">
+                <li>Originality — no replication of real individuals.</li>
+                <li>Licensing — clear usage rights and defined terms.</li>
+                <li>Control — protection for both brands and creators.</li>
+            </ul>
+            <p>The digital world needs standards. We are defining them.</p>
+
+            <h2 class="section-title">A Global Marketplace for Digital Personalities</h2>
+            <p>Our goal is to become the leading platform for:</p>
+            <ul class="lic-bullets">
+                <li>companies seeking digital faces</li>
+                <li>studios building virtual characters</li>
+                <li>brands creating AI ambassadors</li>
+            </ul>
+            <p>We connect creativity with commerce. Technology with legal clarity. Identity with monetization.</p>
+
+            <h2 class="section-title">The Future Isnt Coming. Its Designed.</h2>
+            <p>We dont believe the future simply happens. The future is engineered.</p>
+            <p>And digital identity is its foundation.</p>
         </section>
     </div>
 </main>
@@ -61,7 +115,7 @@
             <div class="footer-col">
                 <h4>Ecosystem</h4>
                 <ul class="footer-links">
-                    <li><a href="index.html#catalog">Persona Catalog</a></li>
+                    <li><a href="catalog.html">Persona Catalog</a></li>
                     <li><a href="licensing.html">Licensing Tiers</a></li>
                     <li><a href="#">Custom Training</a></li>
                     <li><a href="#">API Integration</a></li>
@@ -98,11 +152,56 @@
     </div>
 </footer>
 
+<script src="js/matrix.js"></script>
 <script>
     const hBtn = document.getElementById('hamburgerBtn');
     const mMenu = document.getElementById('mobileMenu');
     hBtn.onclick = () => { hBtn.classList.toggle('active'); mMenu.classList.toggle('active'); };
     function closeMenu() { hBtn.classList.remove('active'); mMenu.classList.remove('active'); }
+
+    const spotlight = document.querySelector('.vision-spotlight');
+    const glowTargets = Array.from(document.querySelectorAll('.vision-page p, .vision-page li, .vision-page h2, .vision-hero h1, .vision-hero p'));
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+    let rafHandle = null;
+
+    function updateSpotlight() {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+        spotlight.style.setProperty('--spot-x', `${currentX}px`);
+        spotlight.style.setProperty('--spot-y', `${currentY}px`);
+        updateTextGlow();
+        requestAnimationFrame(updateSpotlight);
+    }
+
+    function updateTextGlow() {
+        const radius = 140;
+        glowTargets.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            const x = Math.max(rect.left, Math.min(currentX, rect.right));
+            const y = Math.max(rect.top, Math.min(currentY, rect.bottom));
+            const dx = currentX - x;
+            const dy = currentY - y;
+            const dist = Math.hypot(dx, dy);
+            if (dist <= radius) el.classList.add('vision-spotlit');
+            else el.classList.remove('vision-spotlit');
+        });
+    }
+
+    window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+        if (!e.touches.length) return;
+        targetX = e.touches[0].clientX;
+        targetY = e.touches[0].clientY;
+    }, { passive: true });
+
+    updateSpotlight();
 </script>
 
 </body>

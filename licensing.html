@@ -9,6 +9,7 @@
 </head>
 <body>
 
+<canvas id="matrix-canvas"></canvas>
 <div class="city-bg"></div>
 
 <header>
@@ -19,7 +20,7 @@
         </a>
         <nav class="nav-menu">
             <a href="demo.html">Check Demo</a>
-            <a href="index.html#catalog">Catalog</a>
+            <a href="catalog.html">Catalog</a>
             <a href="vision.html">Vision</a>
             <a class="active" href="licensing.html">Licensing</a>
         </nav>
@@ -32,7 +33,7 @@
     <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">←</button>
     <a href="index.html" onclick="closeMenu()">Home</a>
     <a href="demo.html" onclick="closeMenu()">Check Demo</a>
-    <a href="index.html#catalog" onclick="closeMenu()">Catalog</a>
+    <a href="catalog.html" onclick="closeMenu()">Catalog</a>
     <a href="vision.html" onclick="closeMenu()">Vision</a>
     <a class="active" href="licensing.html" onclick="closeMenu()">Licensing</a>
     <a class="btn-solid mobile-overlay-cta" href="creators.html">For Creators</a>
@@ -174,7 +175,7 @@
             <div class="footer-col">
                 <h4>Ecosystem</h4>
                 <ul class="footer-links">
-                    <li><a href="index.html#catalog">Persona Catalog</a></li>
+                    <li><a href="catalog.html">Persona Catalog</a></li>
                     <li><a href="licensing.html">Licensing Tiers</a></li>
                     <li><a href="#">Custom Training</a></li>
                     <li><a href="#">API Integration</a></li>
@@ -211,6 +212,7 @@
     </div>
 </footer>
 
+<script src="js/matrix.js"></script>
 <script>
     const hBtn = document.getElementById('hamburgerBtn');
     const mMenu = document.getElementById('mobileMenu');

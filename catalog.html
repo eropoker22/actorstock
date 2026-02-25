@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Catalog | actorStock.ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="matrix-canvas"></canvas>
+<div class="city-bg"></div>
+
+<header>
+    <div class="container nav-bar">
+        <a class="logo-wrap" href="index.html">
+            <div class="logo-icon"></div>
+            <div class="logo-text">actorStock.ai</div>
+        </a>
+        <nav class="nav-menu">
+            <a href="demo.html">Check Demo</a>
+            <a class="active" href="catalog.html">Catalog</a>
+            <a href="vision.html">Vision</a>
+            <a href="licensing.html">Licensing</a>
+        </nav>
+        <a class="btn-solid" href="creators.html">For creators</a>
+        <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<div class="mobile-overlay" id="mobileMenu">
+    <button class="mobile-close" onclick="closeMenu()" aria-label="Close menu">←</button>
+    <a href="index.html" onclick="closeMenu()">Home</a>
+    <a href="demo.html" onclick="closeMenu()">Check Demo</a>
+    <a class="active" href="catalog.html" onclick="closeMenu()">Catalog</a>
+    <a href="vision.html" onclick="closeMenu()">Vision</a>
+    <a href="licensing.html" onclick="closeMenu()">Licensing</a>
+    <a class="btn-solid mobile-overlay-cta" href="creators.html">For Creators</a>
+</div>
+
+<main>
+    <div class="container">
+        <section class="page-hero">
+            <h1>Catalog</h1>
+            <p>All personas in one place. Filter-ready, page-ready, and built for fast selection.</p>
+        </section>
+
+        <section class="catalog-section">
+            <div class="catalog-filters">
+                <div class="filter-group">
+                    <label for="filter-ethnicity">Ethnicity</label>
+                    <select id="filter-ethnicity">
+                        <option value="all">All</option>
+                        <option>Nordic</option>
+                        <option>Europe</option>
+                        <option>Mixed</option>
+                        <option>Middle East</option>
+                        <option>Latino</option>
+                        <option>Scandinavian</option>
+                        <option>South Asian</option>
+                        <option>Afro-Caribbean</option>
+                        <option>East Asian</option>
+                        <option>North American</option>
+                        <option>Mediterranean</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-use">Use for</label>
+                    <select id="filter-use">
+                        <option value="all">All</option>
+                        <option>Commercial</option>
+                        <option>Corporate</option>
+                        <option>Tech</option>
+                        <option>Fashion</option>
+                        <option>Luxury</option>
+                        <option>Sports</option>
+                        <option>Wellness</option>
+                        <option>Cinematic</option>
+                        <option>Beauty</option>
+                        <option>Lifestyle</option>
+                        <option>Action</option>
+                    </select>
+                </div>
+            </div>
+            <div class="catalog-grid" id="catalog-grid"></div>
+            <div class="catalog-pagination" id="catalog-pagination">
+                <button class="page-btn is-active" data-page="1">1</button>
+                <button class="page-btn" data-page="2">2</button>
+                <button class="page-btn" data-page="3">3</button>
+            </div>
+            <div class="catalog-selected" id="catalog-selected">
+                <div class="catalog-selected__content" id="catalog-selected-content"></div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-main">
+            <div class="footer-logo-side">
+                <div class="logo-wrap">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">actorStock.ai</div>
+                </div>
+                <p>The world's first decentralized agency for synthetic human assets. Powered by neural networks, delivered for the 2026 production era.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ecosystem</h4>
+                <ul class="footer-links">
+                    <li><a href="catalog.html">Persona Catalog</a></li>
+                    <li><a href="licensing.html">Licensing Tiers</a></li>
+                    <li><a href="#">Custom Training</a></li>
+                    <li><a href="#">API Integration</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Ethics Charter</a></li>
+                    <li><a href="#">Privacy Protocol</a></li>
+                    <li><a href="#">Copyright AI</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col newsletter-box">
+                <h4>Intelligence</h4>
+                <p class="footer-note">Subscribe to receive neural engine updates.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="node@network.ai">
+                    <button>Join</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 actorStock.ai. All synthetic rights reserved.</p>
+            <div class="footer-stats">
+                <span>SYSTEM STATUS: STABLE</span>
+                <span>LATENCY: 14MS</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="js/matrix.js"></script>
+<script src="js/catalog.js"></script>
+<script>
+    const hBtn = document.getElementById('hamburgerBtn');
+    const mMenu = document.getElementById('mobileMenu');
+    hBtn.onclick = () => { hBtn.classList.toggle('active'); mMenu.classList.toggle('active'); };
+    function closeMenu() { hBtn.classList.remove('active'); mMenu.classList.remove('active'); }
+</script>
+
+</body>
+</html>

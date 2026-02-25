@@ -42,7 +42,11 @@ const personas = [
     { name: 'KAI-88', eth: 'Europe', img: 'https://cdn.midjourney.com/e313108a-0498-45c0-9c7c-497c11e39af1/0_0.png', brief: 'Designed for high-action performance. Neural weights balanced for intense emotional range and dynamic physical movement.' },
     { name: 'NOVA-X', eth: 'Mixed', img: 'https://cdn.midjourney.com/71fd83e7-18a5-4505-8afc-1a7ffd519a2d/0_1.png', brief: 'Versatile archetype for global fashion campaigns. High-fashion structural symmetry with 8K texture fidelity.' },
     { name: 'Karin', eth: 'Middle East', img: 'https://cdn.midjourney.com/4d8f53d7-8581-4298-8a27-6441dc51b84e/0_2.png', brief: 'Corporate and lifestyle specialist. Optimized for natural speech synthesis and soft, approachable facial geometry.' },
-    { name: 'Adela', eth: 'Latino', img: 'https://cdn.midjourney.com/bfc273bd-484a-4489-92d0-b87935c7326b/0_3.png', brief: 'Warm, authentic persona for mass-market appeal. Features high-diversity seed parameters for multi-context commercial use.' }
+    { name: 'Adela', eth: 'Latino', img: 'https://cdn.midjourney.com/bfc273bd-484a-4489-92d0-b87935c7326b/0_3.png', brief: 'Warm, authentic persona for mass-market appeal. Features high-diversity seed parameters for multi-context commercial use.' },
+    { name: 'LUX-17', eth: 'Scandinavian', img: 'https://cdn.midjourney.com/692ae4b7-5cb8-4f7a-b5f6-5f2ccbb7f582/0_3.png', brief: 'Minimalist luxury archetype. Tuned for high-end fashion, editorial framing, and monochrome-heavy art direction.' },
+    { name: 'RHEA', eth: 'Latino', img: 'https://cdn.midjourney.com/4d8f53d7-8581-4298-8a27-6441dc51b84e/0_0.png', brief: 'Tech-forward spokesperson optimized for product explainer content, live events, and multilingual delivery.' },
+    { name: 'ONYX-5', eth: 'Afro-Caribbean', img: 'https://cdn.midjourney.com/22da75f7-345c-462b-b08b-baffb01e765c/0_0.png', brief: 'High-contrast cinematic profile with strong silhouette clarity. Built for trailers, sports, and motion-heavy ads.' },
+    { name: 'MIRA', eth: 'East Asian', img: 'https://cdn.midjourney.com/4eb6c4f4-f6d9-421f-9568-507ad0488e6e/0_2.png', brief: 'Soft commercial lifestyle persona. Balanced warmth and precision for beauty, wellness, and retail campaigns.' }
 ];
 
 const track = document.getElementById('slider-track');
